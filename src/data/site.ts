@@ -8,7 +8,7 @@ export const siteConfig = {
   location: "Jardim Cidade Universitária, João Pessoa, Paraíba, 58052-190",
   socials: {
     github: "https://github.com/caiorafaeldop",
-    linkedin: "https://linkedin.com/in/crop1210",
+    linkedin: "https://linkedin.com/in/caio-rafael-de-oliveira",
     twitter: "",
   },
   hero: {
