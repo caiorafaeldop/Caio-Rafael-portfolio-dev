@@ -142,7 +142,7 @@ const FeaturedProjects = () => {
                     </div>
 
                     {/* Content */}
-                    <div className={`p-8 md:p-10 flex flex-col justify-center text-center md:text-left ${index % 2 === 1 ? 'md:order-1' : 'md:order-2'}`}>
+                    <div className={`p-8 md:p-10 flex flex-col text-center md:text-left ${index % 2 === 1 ? 'md:order-1' : 'md:order-2'}`}>
                       <h3 
                         className="text-4xl md:text-5xl font-extrabold leading-tight mb-4 text-primary"
                       >
@@ -185,7 +185,7 @@ const FeaturedProjects = () => {
                       </div>
 
                       {/* Actions */}
-                      <div className="pt-5 border-t border-primary/15 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3">
+                      <div className="mt-auto pt-5 border-t border-primary/15 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3">
                         {project.links?.live && (
                           <Button asChild>
                             <a
