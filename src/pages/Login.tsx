@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -53,7 +54,7 @@ const Login = () => {
     // Simulate API call
     setTimeout(() => {
       setIsLoading(false);
-
+      
       // Mock Error for specific case or random
       if (loginEmail === "erro@teste.com" || loginPassword === "errado") {
           toast.error("Usuário e senha incorretos");
@@ -82,7 +83,7 @@ const Login = () => {
 
     setIsLoading(true);
     const fullName = `${regName}${regSurname}`; // Concatenation validation as requested
-
+    
     setTimeout(() => {
       setIsLoading(false);
       console.log("Register:", { fullName, regUsername, regPassword });
@@ -110,9 +111,9 @@ const Login = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
+      <motion.div 
+        initial={{ opacity: 0, scale: 0.95 }} 
+        animate={{ opacity: 1, scale: 1 }} 
         transition={{ duration: 0.5 }}
         className="w-full max-w-md"
       >
@@ -141,14 +142,7 @@ const Login = () => {
                     <Label htmlFor="login-email">Email ou Usuário</Label>
                     <div className="relative">
                       <User className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                      <Input
-                        id="login-email"
-                        placeholder="seu@email.com"
-                        className="pl-9"
-                        value={loginEmail}
-                        onChange={(e) => setLoginEmail(e.target.value)}
-                        required
-                      />
+                      <Input id="login-email" placeholder="seu@email.com" className="pl-9" value={loginEmail} onChange={(e) => setLoginEmail(e.target.value)} required />
                     </div>
                   </div>
                   <div className="space-y-2">
@@ -170,30 +164,15 @@ const Login = () => {
                           <div className="space-y-4 py-4">
                             <div className="space-y-2">
                               <Label htmlFor="forgot-email">Email ou Nome de Usuário</Label>
-                              <Input
-                                id="forgot-email"
-                                value={forgotEmail}
-                                onChange={(e) => setForgotEmail(e.target.value)}
-                                placeholder="Digite seu identificador"
-                              />
+                              <Input id="forgot-email" value={forgotEmail} onChange={(e) => setForgotEmail(e.target.value)} placeholder="Digite seu identificador" />
                             </div>
                             <div className="space-y-2">
                               <Label htmlFor="new-password">Nova Senha</Label>
-                              <Input
-                                id="new-password"
-                                type="password"
-                                value={newPassword}
-                                onChange={(e) => setNewPassword(e.target.value)}
-                                placeholder="Digite a nova senha"
-                              />
+                              <Input id="new-password" type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder="Digite a nova senha" />
                             </div>
                             <div className="space-y-2">
                               <Label className="text-primary font-medium">Qual a palavra secreta? (Pergunte à um diretor do Connecta)</Label>
-                              <Input
-                                value={securityAnswer}
-                                onChange={(e) => setSecurityAnswer(e.target.value)}
-                                placeholder="Sua resposta"
-                              />
+                              <Input value={securityAnswer} onChange={(e) => setSecurityAnswer(e.target.value)} placeholder="Sua resposta" />
                             </div>
                           </div>
                           <DialogFooter>
@@ -206,27 +185,9 @@ const Login = () => {
                     </div>
                     <div className="relative">
                       <KeyRound className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                      <Input
-                        id="login-password"
-                        type={showPassword ? "text" : "password"}
-                        placeholder="••••••••"
-                        className="pl-9 pr-9"
-                        value={loginPassword}
-                        onChange={(e) => setLoginPassword(e.target.value)}
-                        required
-                      />
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
-                        onClick={() => setShowPassword(!showPassword)}
-                      >
-                        {showPassword ? (
-                          <EyeOff className="h-4 w-4 text-muted-foreground" />
-                        ) : (
-                          <Eye className="h-4 w-4 text-muted-foreground" />
-                        )}
+                      <Input id="login-password" type={showPassword ? "text" : "password"} placeholder="••••••••" className="pl-9 pr-9" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)} required />
+                      <Button type="button" variant="ghost" size="icon" className="absolute right-0 top-0 h-full px-3 hover:bg-transparent" onClick={() => setShowPassword(!showPassword)}>
+                        {showPassword ? <EyeOff className="h-4 w-4 text-muted-foreground" /> : <Eye className="h-4 w-4 text-muted-foreground" />}
                       </Button>
                     </div>
                   </div>
@@ -262,23 +223,11 @@ const Login = () => {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="name">Nome</Label>
-                      <Input
-                        id="name"
-                        placeholder="João"
-                        value={regName}
-                        onChange={(e) => setRegName(e.target.value)}
-                        required
-                      />
+                      <Input id="name" placeholder="João" value={regName} onChange={(e) => setRegName(e.target.value)} required />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="surname">Sobrenome</Label>
-                      <Input
-                        id="surname"
-                        placeholder="Silva"
-                        value={regSurname}
-                        onChange={(e) => setRegSurname(e.target.value)}
-                        required
-                      />
+                      <Input id="surname" placeholder="Silva" value={regSurname} onChange={(e) => setRegSurname(e.target.value)} required />
                     </div>
                   </div>
 
@@ -286,14 +235,7 @@ const Login = () => {
                     <Label htmlFor="reg-username">Email ou Usuário</Label>
                     <div className="relative">
                       <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                      <Input
-                        id="reg-username"
-                        placeholder="joao.silva"
-                        className="pl-9"
-                        value={regUsername}
-                        onChange={(e) => setRegUsername(e.target.value)}
-                        required
-                      />
+                      <Input id="reg-username" placeholder="joao.silva" className="pl-9" value={regUsername} onChange={(e) => setRegUsername(e.target.value)} required />
                     </div>
                   </div>
 
@@ -301,27 +243,9 @@ const Login = () => {
                     <Label htmlFor="reg-password">Senha</Label>
                      <div className="relative">
                       <KeyRound className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                      <Input
-                        id="reg-password"
-                        type={showPassword ? "text" : "password"}
-                        placeholder="••••••••"
-                        className="pl-9 pr-9"
-                        value={regPassword}
-                        onChange={(e) => setRegPassword(e.target.value)}
-                        required
-                      />
-                         <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
-                        onClick={() => setShowPassword(!showPassword)}
-                      >
-                        {showPassword ? (
-                          <EyeOff className="h-4 w-4 text-muted-foreground" />
-                        ) : (
-                          <Eye className="h-4 w-4 text-muted-foreground" />
-                        )}
+                      <Input id="reg-password" type={showPassword ? "text" : "password"} placeholder="••••••••" className="pl-9 pr-9" value={regPassword} onChange={(e) => setRegPassword(e.target.value)} required />
+                         <Button type="button" variant="ghost" size="icon" className="absolute right-0 top-0 h-full px-3 hover:bg-transparent" onClick={() => setShowPassword(!showPassword)}>
+                        {showPassword ? <EyeOff className="h-4 w-4 text-muted-foreground" /> : <Eye className="h-4 w-4 text-muted-foreground" />}
                       </Button>
                     </div>
                   </div>
@@ -330,15 +254,7 @@ const Login = () => {
                     <Label htmlFor="reg-confirm-password">Confirmar Senha</Label>
                     <div className="relative">
                         <KeyRound className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                        <Input
-                        id="reg-confirm-password"
-                        type={showPassword ? "text" : "password"}
-                        placeholder="••••••••"
-                         className="pl-9 pr-9"
-                        value={regConfirmPassword}
-                        onChange={(e) => setRegConfirmPassword(e.target.value)}
-                        required
-                        />
+                        <Input id="reg-confirm-password" type={showPassword ? "text" : "password"} placeholder="••••••••" className="pl-9 pr-9" value={regConfirmPassword} onChange={(e) => setRegConfirmPassword(e.target.value)} required />
                     </div>
                   </div>
 
