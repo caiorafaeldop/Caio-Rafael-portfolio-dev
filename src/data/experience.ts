@@ -19,13 +19,13 @@ export const experiences: Experience[] = [
       "Integração com serviços internos e externos, APIs REST e bancos de dados relacionais",
       "Atuação com SQL, Git, Scrum, TDD, debugging, code reviews e fluxos colaborativos em sistemas institucionais de grande escala",
     ],
-    technologies: ["Java", "Angular", "REST APIs", "SQL", "Git", "Scrum", "TDD"],
+    technologies: ["Java", "Angular", "REST APIs", "SQL", "Git", "Scrum", "TDD", "Spring Boot", "Kafka", "Docker", "Kubernetes", "AWS"],
   },
   {
     id: "exp-1",
     company: "LAKS",
     role: "Desenvolvedor Full Stack",
-    period: "Maio de 2024 - Presente",
+    period: "Março de 2024 - Abril de 2026",
     description: [
       "Desenvolvimento de soluções com React, Typescript, Node, Prisma e PostgreSQL",
       "Consumo de APIs REST",
@@ -51,7 +51,7 @@ export const experiences: Experience[] = [
     id: "exp-3",
     company: "FUNETEC",
     role: "Professor de Programação",
-    period: "Maio de 2023 - Presente",
+    period: "Maio de 2023 - Dezembro de 2024",
     description: [
       "Planejamento e aplicação de aulas no Projeto CODE para turmas do 6º ao 9º ano do ensino fundamental",
       "Ênfase em lógica de programação e desenvolvimento de aplicativos de forma didática",
