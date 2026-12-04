@@ -93,16 +93,6 @@ const Hero = () => {
 
   return (
     <section className="relative overflow-hidden pt-20 pb-12 md:pt-24 md:pb-20" id="home">
-      <div
-        className="absolute inset-0 pointer-events-none opacity-60"
-        style={{
-          backgroundImage:
-            "linear-gradient(hsl(var(--border) / 0.28) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--border) / 0.28) 1px, transparent 1px)",
-          backgroundSize: "44px 44px",
-          maskImage: "linear-gradient(to bottom, black 0%, black 58%, transparent 100%)",
-        }}
-      />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           variants={staggerContainer}
@@ -130,20 +120,20 @@ const Hero = () => {
               ))}
             </div>
 
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="mt-9 flex flex-wrap items-center gap-3">
               <Button asChild size="lg" className="shadow-lg shadow-primary/20 transition-all hover:-translate-y-1">
                 <a href="#projetos" className="flex items-center gap-2">
                   {t("hero.viewProjects")}
                   <ArrowDown className="h-4 w-4" />
                 </a>
               </Button>
-              <Button asChild size="lg" variant="outline" className="border-2 border-primary/40 hover:border-primary transition-all hover:-translate-y-1">
+              <Button asChild size="lg" className="shadow-lg shadow-primary/20 transition-all hover:-translate-y-1">
                 <a href="/CaioRafaelDeOliveiraResume.pdf" download="Caio Rafael de Oliveira - Resume.pdf" className="flex items-center gap-2">
                   <Download className="h-4 w-4" />
                   {t("hero.downloadCv")}
                 </a>
               </Button>
-              <Button asChild size="lg" variant="ghost" className="transition-all hover:-translate-y-1">
+              <Button asChild size="lg" className="shadow-lg shadow-primary/20 transition-all hover:-translate-y-1">
                 <a href="/about" className="flex items-center gap-2">
                   {t("hero.aboutMe")}
                   <ArrowRight className="h-4 w-4" />
