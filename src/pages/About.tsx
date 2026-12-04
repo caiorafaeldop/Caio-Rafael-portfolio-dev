@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import { Download, Mail, Code, GraduationCap, Monitor, Users } from "lucide-react";
+import { Download, Mail, Code, GraduationCap, Monitor, Users, ArrowRight } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import Navbar from "@/components/Navbar";
 import BackToTop from "@/components/BackToTop";
@@ -35,132 +35,138 @@ const About = () => {
     }
   ];
 
+  const extraPhotos = [
+    { src: "/CAIO/2.jpg", alt: t('about.gallery.p2') },
+    { src: "/CAIO/3.jpg", alt: t('about.gallery.p3') },
+    { src: "/CAIO/4.jpg", alt: t('about.gallery.p4') },
+    { src: "/CAIO/6.jpg", alt: t('about.gallery.p6') },
+  ];
+
   return (
     <>
       <Helmet>
         <title>{t('seo.about.title')}</title>
         <meta name="description" content={t('seo.about.description')} />
+        <meta property="og:title" content={t('seo.about.title')} />
+        <meta property="og:description" content={t('seo.about.description')} />
+        <meta property="og:type" content="profile" />
       </Helmet>
       <Navbar />
-      <main className="pt-20">
-        {/* Hero Section */}
-        <section className="relative py-20 overflow-hidden">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <motion.div
-              variants={staggerContainer}
-              initial="hidden"
-              animate="visible"
-              className="text-center"
-            >
-              <motion.h1
-                variants={fadeInUp}
-                className="text-5xl md:text-6xl font-bold mb-6"
-              >
-                {t('about.title.part1')}{' '}
-                <span className="bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent">
-                  {t('about.title.part2')}
-                </span>
-              </motion.h1>
-              <motion.p
-                variants={fadeInUp}
-                className="text-xl text-muted-foreground max-w-3xl mx-auto"
-              >
+      <main className="pt-20 pb-24">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={staggerContainer}
+          >
+            <motion.div variants={fadeInUp} className="text-center mb-16">
+              <h1 className="text-4xl md:text-6xl font-extrabold mb-6 pb-2 bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-primary tracking-tight">
+                {t('about.title')}
+              </h1>
+              <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
                 {t('about.subtitle')}
-              </motion.p>
+              </p>
             </motion.div>
-          </div>
-        </section>
 
-        {/* Bio Section */}
-        <section className="py-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-              >
-                <div className="relative">
-                  <div className="absolute -inset-4 bg-gradient-to-r from-primary to-secondary rounded-2xl opacity-20 blur-2xl" />
+            <div className="grid lg:grid-cols-2 gap-12 items-start mb-20">
+              <motion.div variants={fadeInUp} className="relative">
+                <div className="relative rounded-2xl overflow-hidden border-2 border-primary/20 shadow-2xl">
                   <img
-                    src="/CAIO/1.jpg"
-                    alt="Caio Rafael"
-                    className="relative rounded-2xl w-full h-[500px] object-cover border-2 border-primary/20"
+                    src="/CAIO/5.jpg"
+                    alt="Caio Rafael de Oliveira"
+                    className="w-full h-auto object-cover"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+                  <div className="absolute bottom-6 left-6 right-6">
+                    <div className="glass rounded-xl p-4">
+                      <p className="font-bold text-lg">{siteConfig.name}</p>
+                      <p className="text-sm text-muted-foreground">{siteConfig.title}</p>
+                    </div>
+                  </div>
                 </div>
               </motion.div>
 
-              <motion.div
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-              >
-                <h2 className="text-3xl font-bold mb-6">
-                  {t('about.bio.title')} <span className="text-primary">{siteConfig.name.split(' ')[0]}</span>
-                </h2>
+              <motion.div variants={fadeInUp} className="space-y-6">
+                <h2 className="text-3xl font-bold">{t('about.bio.title')}</h2>
                 <div className="space-y-4 text-muted-foreground leading-relaxed">
                   <p>{t('about.bio.p1')}</p>
                   <p>{t('about.bio.p2')}</p>
                   <p>{t('about.bio.p3')}</p>
+                  <p>{t('about.bio.p4')}</p>
                 </div>
 
-                <div className="flex flex-wrap gap-4 mt-8">
-                  <Button asChild size="lg">
+                <div className="flex flex-wrap gap-4 pt-4">
+                  <Button asChild size="lg" className="shadow-lg shadow-primary/20">
                     <a href="/CaioRafaelDeOliveiraResume.pdf" download="Caio Rafael de Oliveira - Resume.pdf">
                       <Download className="mr-2 h-4 w-4" />
-                      {t('about.downloadCv')}
+                      {t('hero.downloadCv')}
                     </a>
                   </Button>
                   <Button asChild variant="outline" size="lg">
                     <a href={`mailto:${siteConfig.email}`}>
                       <Mail className="mr-2 h-4 w-4" />
-                      {t('about.getInTouch')}
+                      {t('about.contactCta')}
                     </a>
                   </Button>
                 </div>
+
+                <div className="grid grid-cols-2 gap-4 pt-8">
+                  {achievements.map((achievement, index) => (
+                    <motion.div
+                      key={index}
+                      variants={fadeInUp}
+                      className="glass rounded-xl p-4 hover:border-primary/50 transition-colors"
+                    >
+                      <achievement.icon className="h-6 w-6 text-primary mb-2" />
+                      <h3 className="font-bold mb-1">{achievement.title}</h3>
+                      <p className="text-sm text-muted-foreground">{achievement.description}</p>
+                    </motion.div>
+                  ))}
+                </div>
               </motion.div>
             </div>
-          </div>
-        </section>
 
-        {/* Achievements */}
-        <section className="py-20 bg-muted/30">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-12"
-            >
-              <h2 className="text-4xl font-bold mb-4">{t('about.achievements.title')}</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                {t('about.achievements.subtitle')}
-              </p>
+            <motion.div variants={fadeInUp} className="mb-20">
+              <h2 className="text-3xl font-bold text-center mb-8">{t('about.gallery.title')}</h2>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {extraPhotos.map((photo, index) => (
+                  <motion.div
+                    key={index}
+                    variants={fadeInUp}
+                    className="relative rounded-xl overflow-hidden border-2 border-primary/20 aspect-square group"
+                  >
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </motion.div>
+                ))}
+              </div>
             </motion.div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {achievements.map((achievement, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="bg-card border border-border rounded-xl p-6 hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/10"
-                >
-                  <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                    <achievement.icon className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="font-bold text-lg mb-2">{achievement.title}</h3>
-                  <p className="text-sm text-muted-foreground">{achievement.description}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
+            <motion.div variants={fadeInUp} className="text-center">
+              <div className="glass rounded-2xl p-8 md:p-12 border-2 border-primary/20">
+                <h2 className="text-3xl font-bold mb-4">{t('about.cta.title')}</h2>
+                <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
+                  {t('about.cta.description')}
+                </p>
+                <div className="flex flex-wrap gap-4 justify-center">
+                  <Button asChild size="lg" className="shadow-lg shadow-primary/20">
+                    <a href="/projects">
+                      {t('about.cta.viewProjects')}
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </a>
+                  </Button>
+                  <Button asChild variant="outline" size="lg">
+                    <a href="/#contact">{t('about.cta.contact')}</a>
+                  </Button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        </div>
         <Contact />
       </main>
       <BackToTop />
