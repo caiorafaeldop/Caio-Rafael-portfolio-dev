@@ -33,11 +33,11 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
   return (
     <motion.article
       variants={fadeInUp}
-      className="group relative bg-card backdrop-blur-xl border border-primary/20 rounded-2xl overflow-hidden hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 transition-all duration-300"
+      className="group relative flex h-full flex-col bg-card backdrop-blur-xl border border-primary/20 rounded-2xl overflow-hidden hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 transition-all duration-300"
     >
       {/* Cover image */}
       {project.cover && (
-        <div className="relative h-44 overflow-hidden bg-muted/30">
+        <div className="relative h-44 shrink-0 overflow-hidden bg-muted/30">
           <img
             src={project.cover}
             alt={project.title}
@@ -47,9 +47,9 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
         </div>
       )}
       {!project.cover && (
-        <div className="h-2 bg-gradient-to-r from-primary/60 via-secondary/60 to-primary/30" />
+        <div className="h-2 shrink-0 bg-gradient-to-r from-primary/60 via-secondary/60 to-primary/30" />
       )}
-      <div className="p-6">
+      <div className="p-6 flex flex-1 flex-col">
         <div className="flex items-start justify-between mb-4">
           <div className="flex-1">
             <div className="flex items-center gap-3 mb-2">
@@ -119,7 +119,7 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
           </div>
         </div>
 
-        <div className="flex items-center gap-3 pt-4 border-t border-primary/20">
+        <div className="mt-auto flex items-center gap-3 pt-4 border-t border-primary/20">
           <Button asChild className="shadow-lg shadow-primary/20">
             <Link to={`/projects/${project.slug}`}>
               {t('projectCard.viewDetails')}
