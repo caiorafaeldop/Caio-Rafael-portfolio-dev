@@ -8,7 +8,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
 import ProjectCard from "@/components/ProjectCard";
-import ParticlesBackground from "@/components/Background/Particles";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { fadeInUp, staggerContainer } from "@/lib/animations";
@@ -73,11 +72,6 @@ const Projects = () => {
           content={t('seo.projects.description')}
         />
       </Helmet>
-
-      {/* Global Particles Background */}
-      <div className="fixed inset-0 -z-10">
-        <ParticlesBackground />
-      </div>
 
       <Navbar />
       <main className="min-h-screen pt-32 pb-24">
