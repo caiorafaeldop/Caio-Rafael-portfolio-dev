@@ -9,10 +9,10 @@ import Experience from "@/components/Experience";
 import TechStack from "@/components/TechStack";
 import Contact from "@/components/Contact";
 import BackToTop from "@/components/BackToTop";
-import ParticlesBackground from "@/components/Background/Particles";
 
 const Home = () => {
   const { t } = useTranslation();
+
   return (
     <>
       <Helmet>
@@ -46,12 +46,6 @@ const Home = () => {
           })}
         </script>
       </Helmet>
-
-      {/* Global Particles Background */}
-      <div className="fixed inset-0 -z-10">
-        <ParticlesBackground />
-      </div>
-
       <Navbar />
       <main>
         <Hero />
